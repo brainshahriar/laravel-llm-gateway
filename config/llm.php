@@ -61,8 +61,11 @@ return [
     | Retries
     |--------------------------------------------------------------------------
     |
-    | Exponential backoff with jitter for temporary failures (429, 408, 5xx).
-    | Set 'times' to 0 to turn retries off.
+    | Exponential backoff with jitter for temporary failures (network errors,
+    | 408, 429, 5xx). 'times' is the maximum number of attempts per call,
+    | including the first; 0 or 1 turns retries off. A Retry-After header is
+    | honoured, unless it is longer than 'max_delay_ms' - then the error is
+    | thrown at once instead of blocking the request.
     |
     */
 
@@ -77,8 +80,10 @@ return [
     | Circuit breaker
     |--------------------------------------------------------------------------
     |
-    | After 'failures' consecutive failures, stop calling the provider for
-    | 'cooldown_seconds' and fail fast (or use the fallback provider).
+    | After 'failures' failures within 'cooldown_seconds', stop calling the
+    | provider for 'cooldown_seconds' and fail fast (or use the fallback).
+    | State is kept in the cache so every web and queue worker shares it:
+    | 'store' is a cache store name from config/cache.php (null = default).
     |
     */
 
@@ -86,7 +91,49 @@ return [
         'enabled' => true,
         'failures' => 5,
         'cooldown_seconds' => 60,
+        'store' => env('LLM_CIRCUIT_STORE'),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Structured output
+    |--------------------------------------------------------------------------
+    |
+    | How many times ->asJson() asks the model to fix output that does not
+    | match the schema. Separate from 'retry', which handles network errors.
+    |
+    */
+
+    'structured' => [
+        'max_attempts' => 3,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Queue
+    |--------------------------------------------------------------------------
+    |
+    | Used by ->queue(). null means your app's default connection and queue.
+    |
+    */
+
+    'queue' => [
+        'connection' => env('LLM_QUEUE_CONNECTION'),
+        'name' => env('LLM_QUEUE'),
+        'retry_until_minutes' => 10,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Database tables
+    |--------------------------------------------------------------------------
+    |
+    | Prefix for this package's tables (llm_prompts, llm_prompt_versions,
+    | llm_logs). Change it before running the migrations if it collides.
+    |
+    */
+
+    'table_prefix' => 'llm_',
 
     /*
     |--------------------------------------------------------------------------
@@ -110,11 +157,17 @@ return [
     | Prices
     |--------------------------------------------------------------------------
     |
-    | Filled in later (cost logging).
+    | Used to compute cost_usd for each logged call. A model with no entry is
+    | logged with cost_usd = null, never 0. A dated snapshot name such as
+    | "some-model-2026-01-15" matches the entry "some-model".
     |
     */
 
-    'prices' => [],
+    'prices' => [
+        // Prices in USD per 1,000,000 tokens. Copy current values from your provider's
+        // pricing page - these change often and a stale value makes the dashboard lie.
+        // 'some-model' => ['input' => 0.00, 'output' => 0.00],
+    ],
 
     /*
     |--------------------------------------------------------------------------
@@ -127,8 +180,8 @@ return [
     */
 
     'dashboard' => [
-        'enabled' => false,
-        'path' => 'llm',
+        'enabled' => env('LLM_DASHBOARD_ENABLED', false),
+        'path' => env('LLM_DASHBOARD_PATH', 'llm'),
         'middleware' => ['web'],
     ],
 

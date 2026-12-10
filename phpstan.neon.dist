@@ -1,0 +1,13 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - src
+    # Level 6 requires type hints everywhere, including array value types.
+    # That is deliberate: src/ is a public API.
+    level: 6
+    # PHPDoc types describe what callers SHOULD pass. Installers call this
+    # package without static analysis, so runtime checks of those types are
+    # real protection, not dead code.
+    treatPhpDocTypesAsCertain: false

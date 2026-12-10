@@ -1,0 +1,4 @@
+# Used by vendor/bin/testbench (tinker, serve) and by Larastan. The package's
+# own provider is not auto-discovered inside the package itself, so list it.
+providers:
+  - BrainShahriar\LlmGateway\LlmGatewayServiceProvider
