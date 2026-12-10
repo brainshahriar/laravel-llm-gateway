@@ -134,15 +134,15 @@ the **namespace** (every `use` statement in every installer's app), and the **fa
 them before you write a line of code.
 
 Packagist assigns your vendor prefix from the GitHub account that first submits the package, so
-the vendor should be **`brainshahrir`** to match `github.com/brainshahrir`.
+the vendor should be **`brainshahriar`** to match `github.com/brainshahriar`.
 
 | Thing | Value |
 |---|---|
-| Package name | `brainshahrir/laravel-llm-gateway` |
-| Namespace | `BrainShahrir\LlmGateway` |
+| Package name | `brainshahriar/laravel-llm-gateway` |
+| Namespace | `BrainShahriar\LlmGateway` |
 | Facade | `Llm` |
 | Config file | `config/llm.php` |
-| Repo | `github.com/brainshahrir/laravel-llm-gateway` |
+| Repo | `github.com/brainshahriar/laravel-llm-gateway` |
 | Folder | `~/Documents/laravel-llm-gateway` |
 
 The namespace doesn't have to match the vendor, but matching avoids questions. If you'd rather
@@ -181,7 +181,7 @@ Create a new PHP package at ~/Documents/laravel-llm-gateway. Do not use `laravel
 this is a library, not an application.
 
 Create composer.json with:
-  name: brainshahrir/laravel-llm-gateway
+  name: brainshahriar/laravel-llm-gateway
   description: A reliable, testable LLM gateway for Laravel - prompt versioning,
                structured output, retries, circuit breaking and cost logging.
   type: library
@@ -197,10 +197,10 @@ Create composer.json with:
     phpunit/phpunit: ^11.5 || ^12.5
     laravel/pint: ^1.32
     larastan/larastan: ^3.16
-  autoload: PSR-4, "BrainShahrir\\LlmGateway\\" => "src/"
-  autoload-dev: PSR-4, "BrainShahrir\\LlmGateway\\Tests\\" => "tests/"
-  extra.laravel.providers: ["BrainShahrir\\LlmGateway\\LlmGatewayServiceProvider"]
-  extra.laravel.aliases: { "Llm": "BrainShahrir\\LlmGateway\\Facades\\Llm" }
+  autoload: PSR-4, "BrainShahriar\\LlmGateway\\" => "src/"
+  autoload-dev: PSR-4, "BrainShahriar\\LlmGateway\\Tests\\" => "tests/"
+  extra.laravel.providers: ["BrainShahriar\\LlmGateway\\LlmGatewayServiceProvider"]
+  extra.laravel.aliases: { "Llm": "BrainShahriar\\LlmGateway\\Facades\\Llm" }
   config: sort-packages true, allow-plugins for pestphp/pest-plugin and
           phpstan/extension-installer set to false (we aren't using them)
   minimum-stability: stable
@@ -407,7 +407,7 @@ vendor/bin/pint --test && vendor/bin/phpstan analyse
 Both clean. Then push to GitHub and watch the matrix go green:
 
 ```bash
-gh repo create brainshahrir/laravel-llm-gateway --public --source=. --remote=origin --push
+gh repo create brainshahriar/laravel-llm-gateway --public --source=. --remote=origin --push
 ```
 
 **Backs:** "PHPUnit", "Docker/CI" adjacency — and plain professionalism.
@@ -694,8 +694,8 @@ composer require --dev laravel/tinker && php vendor/bin/testbench tinker
 
 ```php
 config(['llm.default' => 'gemini', 'llm.providers.gemini.key' => 'YOUR_KEY_HERE']);
-Llm::generate(new \BrainShahrir\LlmGateway\Data\LlmRequest(
-    messages: [\BrainShahrir\LlmGateway\Data\Message::user('Say hello in five words.')]
+Llm::generate(new \BrainShahriar\LlmGateway\Data\LlmRequest(
+    messages: [\BrainShahriar\LlmGateway\Data\Message::user('Say hello in five words.')]
 ))->content;
 ```
 
@@ -1398,7 +1398,7 @@ of your code.
 
 ## Step 19 — Publish to Packagist
 
-**Concept:** Packagist reads a public GitHub repo. First submission claims the `brainshahrir`
+**Concept:** Packagist reads a public GitHub repo. First submission claims the `brainshahriar`
 vendor prefix for your GitHub account. After that, a webhook makes new tags appear
 automatically — without it your package silently stays at whatever version you first submitted,
 which is a common and embarrassing stall.
@@ -1412,13 +1412,13 @@ git tag v1.0.0 && git push origin main --tags
 ```
 
 2. Sign in at `packagist.org` with your GitHub account.
-3. **Submit** → paste `https://github.com/brainshahrir/laravel-llm-gateway`.
+3. **Submit** → paste `https://github.com/brainshahriar/laravel-llm-gateway`.
 4. On the package page, click **Update** once, then set up the GitHub service hook when
    Packagist prompts you (it can configure it for you via your GitHub token).
 5. Confirm the install works from a clean directory:
 
 ```bash
-cd $(mktemp -d) && composer require brainshahrir/laravel-llm-gateway
+cd $(mktemp -d) && composer require brainshahriar/laravel-llm-gateway
 ```
 
 **Verify:** that last command pulls your package from Packagist, not from a local path. That's
@@ -1427,9 +1427,9 @@ the moment it's real.
 Then add the badges to your README:
 
 ```markdown
-[![Tests](https://github.com/brainshahrir/laravel-llm-gateway/actions/workflows/tests.yml/badge.svg)](https://github.com/brainshahrir/laravel-llm-gateway/actions)
-[![Latest Version](https://img.shields.io/packagist/v/brainshahrir/laravel-llm-gateway.svg)](https://packagist.org/packages/brainshahrir/laravel-llm-gateway)
-[![License](https://img.shields.io/packagist/l/brainshahrir/laravel-llm-gateway.svg)](LICENSE)
+[![Tests](https://github.com/brainshahriar/laravel-llm-gateway/actions/workflows/tests.yml/badge.svg)](https://github.com/brainshahriar/laravel-llm-gateway/actions)
+[![Latest Version](https://img.shields.io/packagist/v/brainshahriar/laravel-llm-gateway.svg)](https://packagist.org/packages/brainshahriar/laravel-llm-gateway)
+[![License](https://img.shields.io/packagist/l/brainshahriar/laravel-llm-gateway.svg)](LICENSE)
 ```
 
 **Backs:** a published Packagist package is the single most credible line you can add. It's
@@ -1447,7 +1447,7 @@ cd ~/Documents && composer create-project laravel/laravel llm-demo && cd llm-dem
 ```
 
 ```bash
-composer require brainshahrir/laravel-llm-gateway
+composer require brainshahriar/laravel-llm-gateway
 ```
 
 Then: publish the config, run the migrations, create a prompt, make one real call against your

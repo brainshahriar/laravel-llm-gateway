@@ -1,0 +1,55 @@
+{
+    "name": "brainshahriar/laravel-llm-gateway",
+    "description": "A reliable, testable LLM gateway for Laravel - prompt versioning, structured output, retries, circuit breaking and cost logging.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "llm",
+        "openai",
+        "ai",
+        "gateway",
+        "prompts"
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.16",
+        "laravel/pint": "^1.32",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5 || ^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "BrainShahriar\\LlmGateway\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BrainShahriar\\LlmGateway\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "BrainShahriar\\LlmGateway\\LlmGatewayServiceProvider"
+            ],
+            "aliases": {
+                "Llm": "BrainShahriar\\LlmGateway\\Facades\\Llm"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": false,
+            "phpstan/extension-installer": false
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
