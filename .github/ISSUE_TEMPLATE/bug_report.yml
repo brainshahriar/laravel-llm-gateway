@@ -1,0 +1,72 @@
+name: Bug report
+description: Something in the package does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please remove API keys and customer data from anything you paste.
+        Security problems: do not use this form - see SECURITY.md.
+
+  - type: input
+    id: package-version
+    attributes:
+      label: Package version
+      description: Run `composer show brainshahriar/laravel-llm-gateway | grep versions`
+      placeholder: "v1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: laravel-version
+    attributes:
+      label: Laravel version
+      description: Run `php artisan --version`
+      placeholder: "13.46.0"
+    validations:
+      required: true
+
+  - type: input
+    id: php-version
+    attributes:
+      label: PHP version
+      description: Run `php -v`
+      placeholder: "8.4.3"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Provider
+      options:
+        - openai
+        - gemini
+        - an OpenAI-compatible API (driver "openai" with a custom base_url)
+        - a custom driver (Llm::extend)
+        - not provider-specific
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest code that shows the problem. A failing test using `Llm::fake()` or `Http::fake()` is ideal.
+      render: php
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or stack trace
+      render: text
